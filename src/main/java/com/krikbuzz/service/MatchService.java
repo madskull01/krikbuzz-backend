@@ -264,9 +264,11 @@ public class MatchService {
                 .findFirst()
                 .orElse(0) + 1;
         MatchInnings innings = new MatchInnings(nextInningsNumber, teamName, teamCode, target);
+        // The match cascades to its innings. Saving here too would merge a second copy
+        // (the id is preassigned) and fail with NonUniqueObjectException.
         match.addInnings(innings);
         match.advanceInnings(nextInningsNumber);
-        return inningsRepository.save(innings);
+        return innings;
     }
 
     private MatchEntity requireMatch(String matchId) {
