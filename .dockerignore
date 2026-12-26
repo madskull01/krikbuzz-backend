@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+.idea
+.mvn
+target
+*.log
+Dockerfile*
+docker-compose*.yml
